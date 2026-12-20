@@ -1,4 +1,5 @@
-/* Blondz Only — landing behaviour. Data lives in window.BLONDZ (index.html). */
+/* Blondz Only — behaviour of the home page and of the four shade pages.
+   Data lives in window.BLONDZ (index.html; the shade pages carry a copy with only their shade and page: "shade"). */
 (() => {
   document.documentElement.classList.remove("no-js");
   const C = window.BLONDZ;
@@ -48,8 +49,8 @@
 
   /* ---------- shelf ---------- */
   const shelf = $(".js-shelf");
-  const bottleSet = (s) => [560, 740].map((h) => `assets/img/bottle-${s.id}-${h}.webp ${Math.round((s.bottleWidth * h) / 1100)}w`)
-    .concat(`assets/img/bottle-${s.id}.webp ${s.bottleWidth}w`).join(", ");
+  const bottleSet = (s) => [560, 740].map((h) => `/assets/img/bottle-${s.id}-${h}.webp ${Math.round((s.bottleWidth * h) / 1100)}w`)
+    .concat(`/assets/img/bottle-${s.id}.webp ${s.bottleWidth}w`).join(", ");
   const fineHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   function renderShelf() {
@@ -59,16 +60,16 @@
       <article class="shade-col${s.id === current ? " is-active" : ""}" data-shade="${s.id}" style="--tint:${s.tint};--accent:${s.accent}">
         <p class="shade-pack">${s.pack}</p>
         <button class="shade-figure" type="button" data-photos="${s.id}" aria-label="See photos of ${s.name}">
-          <img class="shade-bottle" src="assets/img/bottle-${s.id}-740.webp" srcset="${bottleSet(s)}" sizes="(max-width: 860px) 97px, 117px" alt="${s.name} ${s.kicker.toLowerCase()}, ${reg.size} bottle" width="${s.bottleWidth}" height="1100" loading="lazy">
+          <img class="shade-bottle" src="/assets/img/bottle-${s.id}-740.webp" srcset="${bottleSet(s)}" sizes="(max-width: 860px) 97px, 117px" alt="${s.name} ${s.kicker.toLowerCase()}, ${reg.size} bottle" width="${s.bottleWidth}" height="1100" loading="lazy">
         </button>
-        <h3 class="shade-name">${s.name}</h3>
+        <h3 class="shade-name"><a href="${s.page}">${s.name}</a></h3>
         <p class="shade-line">${s.line}</p>
         <p class="shade-rating"><span class="stars" aria-hidden="true">${starsHTML(reg.rating.value)}</span><span>${reg.rating.value} <span class="shade-count">(${reg.rating.count})</span></span><span class="visually-hidden">out of 5 stars from ${reg.rating.count} ratings on ${reg.rating.source || reg.store}</span></p>
         <p class="shade-for">${s.forWhom}</p>
         <div class="shade-price"><strong>${s.price[region]}</strong><span>${reg.size}</span></div>
         <div class="shade-actions">
           <a class="btn btn-dark" href="${s.amazon[region]}" target="_blank" rel="noopener"><span>Buy on ${reg.store}<span class="visually-hidden">, ${s.name}</span></span></a>
-          <button class="shade-photos" type="button" data-photos="${s.id}">See all ${s.gallery.length} photos</button>
+          <p class="shade-more"><a href="${s.page}">Shade guide<span class="visually-hidden">: ${s.name}</span></a><button class="shade-photos" type="button" data-photos="${s.id}">See all ${s.gallery.length} photos</button></p>
         </div>
       </article>`).join("");
 
@@ -295,7 +296,7 @@
     function swap(shade, instant) {
       const id = ++swapId;
       const imgs = { before: $(".ba-before", root), after: $(".ba-after", root) };
-      const src = (side, sm) => `assets/img/ba-${shade.id}-${side}${sm ? "-sm" : ""}.webp`;
+      const src = (side, sm) => `/assets/img/ba-${shade.id}-${side}${sm ? "-sm" : ""}.webp`;
       const apply = () => {
         for (const side of ["before", "after"]) {
           imgs[side].srcset = `${src(side, true)} 720w, ${src(side, false)} 1119w`;
@@ -350,24 +351,27 @@
     const reg = R();
     const changed = id !== current || opts.source === "init";
     current = id;
-    if (!/^init/.test(opts.source || "")) store.set("bz-shade", id);
+    // On a shade page the visitor already chose: the home page opens in that shade too.
+    if (C.page === "shade" || !/^init/.test(opts.source || "")) store.set("bz-shade", id);
     document.documentElement.style.setProperty("--accent", s.accent);
 
-    $$(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.shade === id)));
+    $$("button.chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.shade === id)));
     swapText(word, s.word, instant);
     if (kicker) kicker.textContent = s.kicker;
     swapText(desc, s.desc, instant);
     $$(".js-buy").forEach((a) => (a.href = s.amazon[region]));
+    $$(".js-price").forEach((el) => (el.textContent = s.price[region]));
+    $$(".js-size").forEach((el) => (el.textContent = reg.size));
     $$(".js-buy-label").forEach((el) => (el.textContent = `Buy ${s.name} on ${reg.store}`));
     $$(".js-buy-name").forEach((el) => (el.textContent = `, ${s.name}`));
     if (slider && changed && opts.source !== "region") slider.swap(s, instant);
     $$(".shade-col").forEach((c) => c.classList.toggle("is-active", c.dataset.shade === id));
     $$(".js-step").forEach((img) => {
-      img.src = `assets/img/step-${id}-${img.dataset.n}.webp`;
+      img.src = `/assets/img/step-${id}-${img.dataset.n}.webp`;
       img.alt = `${s.name}: ${STEP_ALT[img.dataset.n - 1]}`;
     });
     const sw = $(".js-buybar-swatch");
-    if (sw) sw.src = `assets/img/swatch-${id}.webp`;
+    if (sw) sw.src = `/assets/img/swatch-${id}.webp`;
     const bn = $(".js-buybar-name");
     if (bn) bn.textContent = s.name;
     const bp = $(".js-buybar-price");
@@ -375,7 +379,7 @@
     if (opts.source !== "tab") watch.select(id, instant);
   }
 
-  $$(".chip").forEach((c) => c.addEventListener("click", () => {
+  $$("button.chip").forEach((c) => c.addEventListener("click", () => {
     if (c.dataset.shade !== current) setShade(c.dataset.shade, { source: "chip" });
   }));
 
@@ -392,8 +396,8 @@
     let userPaused = !canAutoplay;
     let loaded = false;
 
-    const file = (id) => `assets/video/salon-${id}-${mobile.matches ? "45" : "169"}.mp4`;
-    const poster = (id) => `assets/poster/salon-${id}-${mobile.matches ? "45" : "169"}.webp`;
+    const file = (id) => `/assets/video/salon-${id}-${mobile.matches ? "45" : "169"}.mp4`;
+    const poster = (id) => `/assets/poster/salon-${id}-${mobile.matches ? "45" : "169"}.webp`;
 
     function syncButtons() {
       const paused = video.paused || userPaused;
@@ -415,13 +419,15 @@
         t.setAttribute("aria-selected", String(on));
         t.tabIndex = on ? 0 : -1;
       });
-      // keep the picked tab visible in its scrolling row (without scrolling the page)
-      const row = tabs[0].parentElement;
-      const onTab = tabs.find((t) => t.dataset.shade === id);
-      if (row.scrollWidth > row.clientWidth) {
-        row.scrollTo({ left: row.scrollLeft + onTab.getBoundingClientRect().left - row.getBoundingClientRect().left - 16 });
+      if (tabs.length) { // the shade pages show a single film, without tabs
+        // keep the picked tab visible in its scrolling row (without scrolling the page)
+        const row = tabs[0].parentElement;
+        const onTab = tabs.find((t) => t.dataset.shade === id);
+        if (row.scrollWidth > row.clientWidth) {
+          row.scrollTo({ left: row.scrollLeft + onTab.getBoundingClientRect().left - row.getBoundingClientRect().left - 16 });
+        }
+        panel.setAttribute("aria-labelledby", `tab-${id}`);
       }
-      panel.setAttribute("aria-labelledby", `tab-${id}`);
       video.setAttribute("aria-label", `${s.name} before and after film`);
       video.dataset.poster = poster(id);
       if (video.hasAttribute("poster")) video.poster = poster(id);

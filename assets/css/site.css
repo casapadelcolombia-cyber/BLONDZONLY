@@ -293,6 +293,11 @@ h1 em.is-out { opacity: 0; transform: translateY(.14em); }
 .shade-actions .btn { width: 100%; }
 .shade-photos { justify-self: center; background: none; border: 0; padding: 10px 6px; cursor: pointer; font-size: 14.5px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .shade-photos:hover { color: var(--violet); }
+.shade-name a { text-decoration: none; }
+.shade-name a:hover { color: var(--violet); }
+.shade-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 14px; font-size: 14.5px; }
+.shade-more > a { padding: 10px 6px; text-underline-offset: 4px; }
+.shade-more > a:hover { color: var(--violet); }
 .swipe-hint { display: none; }
 
 /* ---------- results player ---------- */
@@ -449,6 +454,7 @@ h1 em.is-out { opacity: 0; transform: translateY(.14em); }
 .foot-top { padding-bottom: clamp(28px, 4vw, 40px); border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .footer-logo { width: clamp(108px, 10vw, 140px); height: auto; color: #fff; }
 .foot-row { padding-top: 24px; font-size: 13.5px; }
+.foot-navs { display: grid; gap: 4px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; }
 .foot-links a { color: #fff; text-decoration: none; padding-block: 8px; }
 .foot-links a:hover { color: #C9A6F5; }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Link preview (1200 x 630) of a shade page. Open it on the local server: /_tools/og.html?shade=icy-cool
+     The pictures in assets/img/og-<shade>.jpg are screenshots of this page. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Link preview</title>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  .card { position: relative; width: 1200px; height: 630px; display: grid; grid-template-columns: 560px 640px; background: #fff; }
+  .words { background: var(--tint); padding: 56px 40px 52px 56px; display: flex; flex-direction: column; }
+  .logo { width: 140px; height: 90px; }
+  .kicker { margin-top: auto; font-size: 17px; letter-spacing: .1em; white-space: nowrap; text-transform: uppercase; color: var(--ink); line-height: 1.3; }
+  h1 { font-size: 66px; line-height: 1; margin-top: 16px; }
+  h1 em { display: inline; }
+  .foot { margin-top: auto; font-size: 22px; line-height: 1.4; color: var(--ink-2); }
+  .photo { position: relative; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; max-width: none; }
+  .photo .before { clip-path: inset(0 50% 0 0); }
+  .line { position: absolute; inset: 0 auto 0 50%; width: 4px; margin-left: -2px; background: var(--violet); }
+  .tag { position: absolute; top: 24px; background: #000; color: #fff; font-size: 19px; font-weight: 500; line-height: 1; padding: 10px 14px 11px; }
+  .tag.b { left: 24px; } .tag.a { right: 24px; }
+  .tag.i { top: auto; bottom: 18px; right: 18px; background: rgba(36, 27, 47, .72); font-size: 16px; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="words">
+    <svg class="logo" viewBox="42.7 105.7 293.6 188.6"><rect x="42.7" y="105.7" width="293.6" height="188.6" fill="#000"/></svg>
+    <p class="kicker"></p>
+    <h1></h1>
+    <p class="foot">1 to 5 minutes in the shower. Sold on Amazon.</p>
+  </div>
+  <div class="photo">
+    <img class="after" alt=""><img class="before" alt="">
+    <span class="line"></span>
+    <span class="tag b">Before</span><span class="tag a">After</span><span class="tag i">Illustrative</span>
+  </div>
+</div>
+<script type="module">
+  import { PAGES } from "./shade-words.mjs";
+  const id = new URLSearchParams(location.search).get("shade") || "blonde-pearl";
+  const p = PAGES[id];
+  const tint = { "blonde-pearl": "#F3EBDD", "icy-cool": "#EAF0F6", "silver-ash": "#ECEAF1", "irish-copper": "#F6E6DC" }[id];
+  document.documentElement.style.setProperty("--tint", tint);
+  document.querySelector(".kicker").textContent = p.kicker;
+  const h = document.querySelector("h1");
+  h.append(p.h1[0] + " ", Object.assign(document.createElement("em"), { textContent: p.h1[1] }));
+  // the logo letters live in the icons of the home page
+  const home = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html");
+  const letters = document.importNode(home.getElementById("logo-letters"), true);
+  letters.setAttribute("fill", "#fff");
+  document.querySelector(".logo").append(letters);
+  for (const side of ["before", "after"]) document.querySelector("." + side).src = `/assets/img/ba-${id}-${side}.webp`;
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.blondzonly.com/</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://www.blondzonly.com/images/blonde-pearl.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.blondzonly.com/images/icy-cool-blonde.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.blondzonly.com/images/silver-ash-blonde.jpg</image:loc></image:image>
@@ -24,6 +24,13 @@
       <video:requires_subscription>no</video:requires_subscription>
       <video:live>no</video:live>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.blondzonly.com/blonde-pearl/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://www.blondzonly.com/images/blonde-pearl.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.blondzonly.com/assets/img/bottle-blonde-pearl.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.blondzonly.com/assets/img/ba-blonde-pearl-after.webp</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://www.blondzonly.com/assets/poster/salon-blonde-pearl-169.webp</video:thumbnail_loc>
       <video:title>Blonde Pearl before and after film (illustrative)</video:title>
@@ -33,6 +40,13 @@
       <video:publication_date>2026-10-24T23:07:58-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.blondzonly.com/icy-cool-blonde/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://www.blondzonly.com/images/icy-cool-blonde.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.blondzonly.com/assets/img/bottle-icy-cool.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.blondzonly.com/assets/img/ba-icy-cool-after.webp</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://www.blondzonly.com/assets/poster/salon-icy-cool-169.webp</video:thumbnail_loc>
       <video:title>Icy Cool Blonde before and after film (illustrative)</video:title>
@@ -42,6 +56,13 @@
       <video:publication_date>2026-10-24T23:07:58-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.blondzonly.com/silver-ash-blonde/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://www.blondzonly.com/images/silver-ash-blonde.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.blondzonly.com/assets/img/bottle-silver-ash.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.blondzonly.com/assets/img/ba-silver-ash-after.webp</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://www.blondzonly.com/assets/poster/salon-silver-ash-169.webp</video:thumbnail_loc>
       <video:title>Silver Ash Blonde before and after film (illustrative)</video:title>
@@ -51,6 +72,13 @@
       <video:publication_date>2026-10-24T23:07:58-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.blondzonly.com/irish-copper/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://www.blondzonly.com/images/irish-copper.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.blondzonly.com/assets/img/bottle-irish-copper.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.blondzonly.com/assets/img/ba-irish-copper-after.webp</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://www.blondzonly.com/assets/poster/salon-irish-copper-169.webp</video:thumbnail_loc>
       <video:title>Irish Copper before and after film (illustrative)</video:title>
