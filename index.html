@@ -578,15 +578,15 @@ window.BLONDZ = {
     us: {
       label: "United States", short: "US", store: "Amazon",
       size: "11.8 fl oz (350 ml)", sizeShort: "11.8 fl oz",
-      rating: { value: "4.5", count: 380, checked: "November 2026", stars: { 5: 76, 4: 10, 3: 6, 2: 3, 1: 5 } },
+      rating: { value: "4.5", count: 400, checked: "December 2026", stars: { 5: 76, 4: 10, 3: 6, 2: 3, 1: 5 } },
       reviewsUrl: "https://www.amazon.com/dp/B093TJ5RKK?maas=maas_adg_369E5A74EAA2CB78DB9522463912D435_afap_abs&ref_=aa_maas&tag=maas#customerReviews",
       shipping: "shipped by Amazon"
     },
     eu: {
       label: "Europe (Amazon UK)", short: "EU", store: "Amazon UK",
       size: "350 ml", sizeShort: "350 ml",
-      // Amazon ratings are global: Europe shows the same 380. "source" names where they are counted; set it to "Amazon UK" once the UK page shows them too.
-      rating: { value: "4.5", count: 380, checked: "November 2026", source: "Amazon", stars: { 5: 76, 4: 10, 3: 6, 2: 3, 1: 5 } },
+      // Amazon ratings are global: Europe shows the same 400. "source" names where they are counted; set it to "Amazon UK" once the UK page shows them too.
+      rating: { value: "4.5", count: 400, checked: "December 2026", source: "Amazon", stars: { 5: 76, 4: 10, 3: 6, 2: 3, 1: 5 } },
       reviewsUrl: "https://www.amazon.co.uk/dp/B093TJ5RKK?maas=maas_adg_75836924109123FEA4F4477556EA1771_afap_abs&ref_=aa_maas&tag=maas#customerReviews",
       shipping: "sold on Amazon UK"
     }
@@ -595,10 +595,15 @@ window.BLONDZ = {
   // shade: only the "Color" Amazon shows on that review; leave it out when it is not confirmed.
   // { name: "Jane D.", stars: 5, title: "…", text: "…", where: "United States", date: "September 2026", shade: "blonde-pearl", photo: "assets/img/review-jane.webp" }
   reviews: [
-    { name: "Yaidelys", stars: 5, title: "Amazing Product with Great Results!", text: "Overall, I think this is an excellent product with great results. I highly recommend it and would definitely buy it again!", where: "United States", shade: "blonde-pearl" },
-    { name: "Tammi Carol", stars: 5, title: "If you have blonde hair, keep some around.", text: "Love this, it saved my hair from turning yellow. I always keep some around.", where: "United States", photo: "assets/img/review-tammi-carol.webp" },
+    { name: "Lilly Garcia", stars: 5, title: "Beautiful reflections", text: "I loved the hair mask; it leaves beautiful highlights in my hair and makes it very silky. It smells delicious!", where: "United States", shade: "blonde-pearl", image: "assets/img/review-lilly-garcia.webp", focus: "50% 45%" },
     { name: "Amazon Customer", stars: 5, title: "Perfect color correction and hair left bright and soft.", text: "So happy ! This brightened my hair! The old highlights I had were yellowing as I was letting the silver gray grow in ..this fixed it in 5 mins! And not permanent so can reapply when brightening again is needed.. My hair is soft afterwards as well.", where: "United States", shade: "silver-ash" },
-    { name: "Dolores Gomez", stars: 5, title: "Maravilloso", text: "Maravilloso me encantó te deja el pelo muy bonito y suave y las canas muy lindas", where: "United States" }
+    { name: "ingris", stars: 5, title: "Muy bueno", text: "Si funciona y no reseca el pelo como otros ,pienso volver a comprarlo neutralizó muy bien el color amarillo de mi pelo me gusta y tiene un buen precio gracias", where: "United States", shade: "icy-cool", lang: "es", image: "assets/img/review-ingris.webp", focus: "50% 28%" },
+    { name: "Tammi Carol", stars: 5, title: "If you have blonde hair, keep some around.", text: "Love this, it saved my hair from turning yellow. I always keep some around.", where: "United States", photo: "assets/img/review-tammi-carol.webp" },
+    { name: "Yaidelys", stars: 5, title: "Amazing Product with Great Results!", text: "Overall, I think this is an excellent product with great results. I highly recommend it and would definitely buy it again!", where: "United States", shade: "blonde-pearl" },
+    { name: "LINA", stars: 5, title: "Matizando perfecto", text: "Excelente producto no mancha el cabello y quita el color anaranjado matiza perfecto", where: "United States", shade: "silver-ash", lang: "es" },
+    { name: "Laura vanesa lopez", stars: 5, title: "Out with the yellows", text: "The product really does the job", where: "United States", shade: "blonde-pearl" },
+    { name: "Kirenia Yera Rodriguez", stars: 5, title: "Un detalle para cuidar el cabello de mamá 💜", text: "Compré esta mascarilla tonificante para mi mamá porque quería ayudarla a cuidar sus canas y mantenerlas bonitas. Me pareció una buena opción para su rutina de cuidado del cabello. Me gusta que este tipo de producto ayuda a realzar el tono de las canas y a que luzcan más cuidadas. ¡Espero que la disfrute mucho y que le encante el resultado! ❤️", where: "United States", shade: "icy-cool", lang: "es" },
+    { name: "Dolores Gomez", stars: 5, title: "Maravilloso", text: "Maravilloso me encantó te deja el pelo muy bonito y suave y las canas muy lindas", where: "United States", lang: "es" }
   ],
   instagram: "https://www.instagram.com/blondzonlyus/",
   tiktok: "https://www.tiktok.com/@girlzonlylatam",
@@ -705,7 +710,7 @@ window.BLONDZ = {
   </defs>
 </svg>
 
-<aside class="announce" aria-label="Shopper rating"><span class="js-announce">Rated 4.5 out of 5 by 380 shoppers on Amazon.</span> <a href="#reviews">See what they say</a></aside>
+<aside class="announce" aria-label="Shopper rating"><span class="js-announce">Rated 4.5 out of 5 by 400 shoppers on Amazon.</span> <a href="#reviews">See what they say</a></aside>
 
 <header class="site-header">
   <a class="brand" href="#top" aria-label="Blondz Only, back to top">
@@ -783,7 +788,7 @@ window.BLONDZ = {
       </div>
       <p class="rating">
         <span class="stars js-stars" aria-hidden="true"></span>
-        <span class="js-rating">4.5 out of 5 from 380 Amazon ratings</span>
+        <span class="js-rating">4.5 out of 5 from 400 Amazon ratings</span>
       </p>
     </div>
     <script>
@@ -826,7 +831,7 @@ window.BLONDZ = {
         </button>
         <h3 class="shade-name"><a href="/blonde-pearl/">Blonde Pearl</a></h3>
         <p class="shade-line">Purple toning · warm ivory-pearl</p>
-        <p class="shade-rating"><span class="stars" aria-hidden="true"><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:50%"><use href="#i-star"></use></svg></span><span>4.5 <span class="shade-count">(380)</span></span><span class="visually-hidden">out of 5 stars from 380 ratings on Amazon</span></p>
+        <p class="shade-rating"><span class="stars" aria-hidden="true"><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:50%"><use href="#i-star"></use></svg></span><span>4.5 <span class="shade-count">(400)</span></span><span class="visually-hidden">out of 5 stars from 400 ratings on Amazon</span></p>
         <p class="shade-for">For highlighted or bleached blondes that turn yellow or brassy.</p>
         <div class="shade-price"><strong>$16.90</strong><span>11.8 fl oz (350 ml)</span></div>
         <div class="shade-actions">
@@ -841,7 +846,7 @@ window.BLONDZ = {
         </button>
         <h3 class="shade-name"><a href="/icy-cool-blonde/">Icy Cool Blonde</a></h3>
         <p class="shade-line">Purple toning · icy platinum</p>
-        <p class="shade-rating"><span class="stars" aria-hidden="true"><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:50%"><use href="#i-star"></use></svg></span><span>4.5 <span class="shade-count">(380)</span></span><span class="visually-hidden">out of 5 stars from 380 ratings on Amazon</span></p>
+        <p class="shade-rating"><span class="stars" aria-hidden="true"><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:50%"><use href="#i-star"></use></svg></span><span>4.5 <span class="shade-count">(400)</span></span><span class="visually-hidden">out of 5 stars from 400 ratings on Amazon</span></p>
         <p class="shade-for">For very light blonde, platinum (levels 9 to 10) and gray hair that has turned yellow.</p>
         <div class="shade-price"><strong>$16.90</strong><span>11.8 fl oz (350 ml)</span></div>
         <div class="shade-actions">
@@ -856,7 +861,7 @@ window.BLONDZ = {
         </button>
         <h3 class="shade-name"><a href="/silver-ash-blonde/">Silver Ash Blonde</a></h3>
         <p class="shade-line">Blue-violet toning · cool silver-ash</p>
-        <p class="shade-rating"><span class="stars" aria-hidden="true"><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:50%"><use href="#i-star"></use></svg></span><span>4.5 <span class="shade-count">(380)</span></span><span class="visually-hidden">out of 5 stars from 380 ratings on Amazon</span></p>
+        <p class="shade-rating"><span class="stars" aria-hidden="true"><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:50%"><use href="#i-star"></use></svg></span><span>4.5 <span class="shade-count">(400)</span></span><span class="visually-hidden">out of 5 stars from 400 ratings on Amazon</span></p>
         <p class="shade-for">For highlights and balayage that turn orange or brassy.</p>
         <div class="shade-price"><strong>$16.90</strong><span>11.8 fl oz (350 ml)</span></div>
         <div class="shade-actions">
@@ -871,7 +876,7 @@ window.BLONDZ = {
         </button>
         <h3 class="shade-name"><a href="/irish-copper/">Irish Copper</a></h3>
         <p class="shade-line">Color-depositing · vivid copper</p>
-        <p class="shade-rating"><span class="stars" aria-hidden="true"><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:50%"><use href="#i-star"></use></svg></span><span>4.5 <span class="shade-count">(380)</span></span><span class="visually-hidden">out of 5 stars from 380 ratings on Amazon</span></p>
+        <p class="shade-rating"><span class="stars" aria-hidden="true"><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:100%"><use href="#i-star"></use></svg><svg style="--f:50%"><use href="#i-star"></use></svg></span><span>4.5 <span class="shade-count">(400)</span></span><span class="visually-hidden">out of 5 stars from 400 ratings on Amazon</span></p>
         <p class="shade-for">For red, copper, auburn and mahogany hair that has faded. Not a blonde toner.</p>
         <div class="shade-price"><strong>$16.90</strong><span>11.8 fl oz (350 ml)</span></div>
         <div class="shade-actions">
@@ -1014,7 +1019,7 @@ window.BLONDZ = {
         <h2 id="reviews-title" class="score-label">What shoppers say on <span class="js-rating-source">Amazon</span></h2>
         <p class="score-num js-score">4.5</p>
         <p class="stars stars--lg js-stars" aria-hidden="true"></p>
-        <p class="score-meta js-score-meta">out of 5, from 380 ratings</p>
+        <p class="score-meta js-score-meta">out of 5, from 400 ratings</p>
       </div>
       <div class="themes">
         <h3>What reviewers mention most</h3>

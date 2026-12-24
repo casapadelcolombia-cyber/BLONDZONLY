@@ -621,9 +621,10 @@
         <div class="rc-who"><span class="rc-avatar" aria-hidden="true">${rv.photo ? `<img src="${esc(rv.photo)}" alt="" width="80" height="80" loading="lazy">` : esc(String(rv.name).trim().charAt(0))}</span>
           <span class="rc-name">${esc(rv.name)}<svg class="rc-check" role="img" aria-label="Verified purchase"><use href="#i-verified"/></svg></span></div>
         <p class="stars rc-stars" role="img" aria-label="${esc(rv.stars)} out of 5 stars">${starsHTML(rv.stars)}</p>
-        ${rv.title ? `<h4 class="rc-heading">${esc(rv.title)}</h4>` : ""}
-        <p class="rc-text">${esc(rv.text)}</p>
+        ${rv.title ? `<h4 class="rc-heading"${rv.lang ? ` lang="${esc(rv.lang)}"` : ""}>${esc(rv.title)}</h4>` : ""}
+        <p class="rc-text"${rv.lang ? ` lang="${esc(rv.lang)}"` : ""}>${esc(rv.text)}</p>
         <button class="rc-more" type="button" hidden>Read more</button>
+        ${rv.image ? `<img class="rc-photo" src="${esc(rv.image)}" alt="Photo from ${esc(rv.name)}'s review" style="width:100%;height:190px;object-fit:cover;border-radius:10px;object-position:${esc(rv.focus || "center")}" loading="lazy">` : ""}
         <p class="rc-meta">${byId[rv.shade] ? `${esc(byId[rv.shade].name)} · ` : ""}Verified Purchase on Amazon${rv.where ? ` · ${esc(rv.where)}` : ""}${rv.date ? ` · ${esc(rv.date)}` : ""}</p>
       </article>`).join("");
     rcBox.hidden = false;
