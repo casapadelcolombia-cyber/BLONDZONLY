@@ -66,6 +66,9 @@ a.chip[aria-current="page"] { background: var(--white); border-color: var(--ink)
 
 .faq-a a, .final .sec-sub a { text-underline-offset: 4px; }
 .faq-sec { border-top: 1px solid var(--line); }
+.rc-score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; color: var(--ink-2); font-size: 15px; }
+.rc-all { margin-top: 22px; }
+@media (min-width: 861px) { .rc-row--two { grid-auto-columns: calc((100% - 40px) / 3); } }
 .final .sec-sub { max-width: 60ch; }
 
 @media (max-width: 860px) {

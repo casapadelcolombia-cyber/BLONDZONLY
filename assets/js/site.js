@@ -625,7 +625,7 @@
         <p class="rc-text"${rv.lang ? ` lang="${esc(rv.lang)}"` : ""}>${esc(rv.text)}</p>
         <button class="rc-more" type="button" hidden>Read more</button>
         ${rv.image ? `<img class="rc-photo" src="${esc(rv.image)}" alt="Photo from ${esc(rv.name)}'s review" style="width:100%;height:190px;object-fit:cover;border-radius:10px;object-position:${esc(rv.focus || "center")}" loading="lazy">` : ""}
-        <p class="rc-meta">${byId[rv.shade] ? `${esc(byId[rv.shade].name)} · ` : ""}Verified Purchase on Amazon${rv.where ? ` · ${esc(rv.where)}` : ""}${rv.date ? ` · ${esc(rv.date)}` : ""}</p>
+        <p class="rc-meta">${rv.shadeName || byId[rv.shade] ? `${esc(rv.shadeName || byId[rv.shade].name)} · ` : ""}Verified Purchase on Amazon${rv.where ? ` · ${esc(rv.where)}` : ""}${rv.date ? ` · ${esc(rv.date)}` : ""}</p>
       </article>`).join("");
     rcBox.hidden = false;
     $$(".rc", row).forEach((card) => {
@@ -639,8 +639,8 @@
       });
     });
     const step = () => (row.firstElementChild ? row.firstElementChild.getBoundingClientRect().width + 20 : 300);
-    $(".js-rc-prev", rcBox).addEventListener("click", () => row.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
-    $(".js-rc-next", rcBox).addEventListener("click", () => row.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    if ($(".js-rc-prev", rcBox)) $(".js-rc-prev", rcBox).addEventListener("click", () => row.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    if ($(".js-rc-next", rcBox)) $(".js-rc-next", rcBox).addEventListener("click", () => row.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }));
   }
 
   /* ---------- photo lightbox ---------- */

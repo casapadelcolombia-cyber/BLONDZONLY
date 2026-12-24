@@ -110,10 +110,25 @@ function jsonld(id, p, s) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1).replace(/</g, "\\u003c");
 }
 
+/* ---------- Amazon reviews: the ones about this shade first; the card always says which shade it was ----------
+   Taken by name from BLONDZ.reviews in index.html. Irish Copper has none of its own yet: only general ones, under another title. */
+const REVIEWS = {
+  "blonde-pearl": ["Lilly Garcia", "Yaidelys", "Laura vanesa lopez", "Tammi Carol", "Amazon Customer"],
+  "icy-cool": ["ingris", "Kirenia Yera Rodriguez", "Tammi Carol", "Dolores Gomez", "Amazon Customer"],
+  "silver-ash": ["Amazon Customer", "LINA", "ingris", "Lilly Garcia", "Yaidelys"],
+  "irish-copper": ["Lilly Garcia", "Yaidelys"],
+};
+const reviewsOf = (id) => REVIEWS[id].map((name) => {
+  const rv = B.reviews.find((r) => r.name === name);
+  if (!rv) throw new Error(`index.html: review by ${name} not found`);
+  const at = (f) => (f ? `/${f}` : undefined);
+  return { ...rv, shadeName: SHADE[rv.shade]?.name, photo: at(rv.photo), image: at(rv.image) };
+});
+
 /* ---------- the page ---------- */
 function page(id) {
   const p = PAGES[id], s = SHADE[id], u = url(id);
-  const data = { page: "shade", initShade: id, regions: B.regions, shades: [{ ...s, gallery: s.gallery.map((g) => `/${g}`) }] };
+  const data = { page: "shade", initShade: id, regions: B.regions, shades: [{ ...s, gallery: s.gallery.map((g) => `/${g}`) }], reviews: reviewsOf(id) };
   const sizes = "(max-width: 860px) 88vw, (max-width: 1280px) 50vw, 640px";
   const facts = [
     ...p.facts.map(([k, v]) => [k, esc(v)]),
@@ -282,6 +297,24 @@ ${forShade(header, s)}
     </div>
   </section>
 
+  <!-- AMAZON REVIEWS: the cards are painted by site.js from window.BLONDZ.reviews -->
+  <section class="sec reviews-sec" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap js-review-cards" hidden>
+      <div class="rc-head">
+        <div>
+          <h2 id="reviews-title">${reviewsOf(id).some((r) => r.shade === id) ? 'What shoppers say on <span class="js-rating-source">Amazon</span>' : "What shoppers say about our other shades"}</h2>
+          <p class="rc-score"><span class="stars js-stars" aria-hidden="true"></span><span class="js-rating">${US.rating.value} out of 5 from ${US.rating.count} Amazon ratings</span></p>
+        </div>
+        ${reviewsOf(id).length > 2 ? `<div class="rc-nav">
+          <button class="icon-btn icon-btn--ink js-rc-prev" type="button" aria-label="Previous reviews"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="icon-btn icon-btn--ink js-rc-next rc-next" type="button" aria-label="Next reviews"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>` : ""}
+      </div>
+      <div class="rc-row js-rc-row${reviewsOf(id).length > 2 ? "" : " rc-row--two"}" role="list" aria-label="Amazon reviews"></div>
+      <p class="rc-all"><a class="link js-reviews" href="${esc(US.reviewsUrl)}" target="_blank" rel="noopener">Read the reviews on Amazon</a></p>
+    </div>
+  </section>
+
   <!-- THE FOUR SHADES -->
   <section class="sec compare" id="compare" aria-labelledby="compare-title">
     <div class="wrap">
@@ -340,7 +373,9 @@ ${dialog}
 for (const id of Object.keys(PAGES)) {
   const s = SHADE[id], p = PAGES[id];
   if (!s || !/^\/[a-z-]+\/$/.test(s.page || "")) throw new Error(`window.BLONDZ in index.html: ${id} needs page: "/its-folder/"`);
-  const html = page(id), dir = path.join(ROOT, s.page);
+  // "Reviews" in the menu stays on the page when the shade has reviews of its own
+  const own = reviewsOf(id).some((r) => r.shade === id);
+  const html = own ? page(id).split('href="/#reviews"').join('href="#reviews"') : page(id), dir = path.join(ROOT, s.page);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
   const long = [p.title.length > 65 && `title too long (${p.title.length})`, p.description.length > 158 && `description too long (${p.description.length})`].filter(Boolean);
